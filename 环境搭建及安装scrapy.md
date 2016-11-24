@@ -10,4 +10,21 @@
 ### 测试
  scrapy shell
  
-    
+
+### numpy 安装注意：
+#### 安装依赖：
+1. sudo apt-get install python-nose
+2. sudo apt-get install gfortran   编译要用到
+3. sudo apt-get install libopenblas-dev
+4. sudo apt-get install liblapack-dev
+5. sudo apt-get install libatlas-base-dev
+6. sudo apt-get install python-numpy
+7. sudo apt-get install python-scipy
+
+测试是否安装成功：
+ python shell
+>>> import numpy
+>>> numpy.test()
+>>> import scipy()
+>>> scipy.test()
+
