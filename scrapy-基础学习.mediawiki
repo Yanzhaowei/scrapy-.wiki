@@ -1,0 +1,28 @@
+一：scrapy shell
+    1.scrapy startproject xxxx   # 创建项目
+    2. scrapy crawl name # 运行项目
+    3. scrapy scrawl -o scraped_data.xxx    json/csv/xml # 把爬去的数据到处为什么格式
+    4. scrapy -h 查看帮助
+    5. 命令的两种不同
+ 全局命令:
+    startproject
+    settings
+    runspider
+    shell
+    fetch
+    view
+    version
+
+项目(Project-only)命令:
+
+    crawl
+    check
+    list
+    edit
+    parse
+    genspider
+    deploy
+    bench
+    6. scrapy genspider  xxxx # 创建spider的快捷方式
+    7. parse()，解析返回的html，灰调函数
+    8. scrapy settings --get [option] # 设置项目配置
