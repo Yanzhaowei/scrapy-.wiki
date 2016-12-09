@@ -1,0 +1,34 @@
+import re
+pattern = '匹配规则'。pattern 可易理解为一个规则，通过re.compile(pattern, string, flag)来从字符串中匹配到字符串
+flag的匹配模式有6个：
+ • re.I(全拼：IGNORECASE): 忽略大小写（括号内是完整写法，下同）
+ • re.M(全拼：MULTILINE): 多行模式，改变'^'和'$'的行为（参见上图）
+ • re.S(全拼：DOTALL): 点任意匹配模式，改变'.'的行为
+ • re.L(全拼：LOCALE): 使预定字符类 \w \W \b \B \s \S 取决于当前区域设定
+ • re.U(全拼：UNICODE): 使预定字符类 \w \W \b \B \s \S \d \D 取决于unicode定义的字符属性
+ • re.X(全拼：VERBOSE): 详细模式。这个模式下正则表达式可以是多行，忽略空白字符，并可以加入注释。
+
+re.match()和re.search()的区别：match()只检测re是不是在string的开始位置，match（）只有在0位置匹配成功才能返回，否则返回None；
+search()会扫描整个string查找匹配。
+
+re.split(pattern, string): 返回[]，按照pattern 把string,分割后返回列表
+re.finditer(pattern, string[,flags]),返回迭代器，搜索string，返回一个顺序访问每个匹配结果的迭代器
+  import re
+  pattern = re.compile(r'\d+')
+for m in re.finditer(pattern,'one1two2three3four4'):
+    print m.group(),
+### 输出 ###
+# 1 2 3 4
+‘’‘
+content = response.read().decode('utf-8')
+pattern = re.compile('<div.*?author">.*?<a.*?<img.*?>(.*?)</a>.*?<div.*?'+
+                         'content">(.*?)<!--(.*?)-->.*?</div>(.*?)<div class="stats.*?class="number">(.*?)</i>',re.S)
+items = re.findall(pattern,content)
+for item in items:
+    print item[0],item[1],item[2],item[3],item[4]
+’‘’
+.*? 是固定搭配，.*代表匹配任意无线的字符，？代表非贪婪模式，短匹配
+(.*?)代表一个分组
+
+
+
